@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>じぶんトリセツ診断</title>
+<style>
+  :root{
+    --T:#4FA6FF; --T2:#B9DDFF;
+    --C:#FF6FA0; --C2:#FFC2D6;
+    --L:#FFA94D; --L2:#FFDCAE;
+    --S:#4FD696; --S2:#B9F5DA;
+    --ink:#12201C;
+    --bg:#F6F1E4;
+    --teal-dark:#0C332E;
+    --teal-dark2:#144E45;
+    --mint:#4FE8B3;
+    --mint-soft:#CFFCE9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Sans",sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(#e8e0c8 1.5px, transparent 1.5px);
+    background-size:18px 18px;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .app{
+    width:100%; max-width:520px;
+    background:#fff;
+    border-radius:28px;
+    border:2px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(18,32,28,0.9);
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  h1{
+    font-size:28px; margin:0 0 6px; font-weight:900;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .sub{ color:#4b5c56; font-size:15px; font-weight:700; margin-bottom:22px; line-height:1.6;}
+  .badge{
+    display:inline-block; padding:4px 14px; border-radius:999px;
+    background:var(--mint); font-size:12px; font-weight:800; color:var(--ink);
+    margin-bottom:14px; border:2px solid var(--ink);
+  }
+
+  .hero-wrap{
+    position:relative; padding:30px 20px 32px; margin:-32px -26px 22px;
+    background:
+      radial-gradient(120% 90% at 15% -10%, rgba(79,232,179,0.55), transparent 55%),
+      radial-gradient(110% 100% at 100% 110%, rgba(46,134,255,0.35), transparent 60%),
+      radial-gradient(120% 100% at 20% 0%, var(--teal-dark2), var(--teal-dark));
+    overflow:hidden;
+  }
+  .sticker{
+    position:absolute; font-size:44px; z-index:0;
+    filter:drop-shadow(3px 5px 0 rgba(0,0,0,0.25));
+  }
+  .st1{ top:-10px; left:-14px; transform:rotate(-18deg); font-size:54px; }
+  .st2{ top:-16px; right:-4px; transform:rotate(14deg); font-size:48px; }
+  .st3{ bottom:-10px; left:36%; transform:rotate(8deg); font-size:38px; }
+  .st4{ bottom:8px; right:-6px; transform:rotate(-10deg); font-size:46px; }
+  .st5{ top:44%; right:-14px; transform:rotate(12deg); font-size:26px; opacity:.85; }
+  .st6{ bottom:-6px; left:-10px; transform:rotate(-8deg); font-size:26px; opacity:.85; }
+  .confetti{ position:absolute; z-index:0; font-weight:900; }
+  .cf1{ top:8px; left:66px; color:#FFD84D; font-size:12px; transform:rotate(12deg); }
+  .cf2{ top:12px; right:92px; color:#4FA6FF; font-size:12px; transform:rotate(-16deg); }
+  .cf3{ bottom:10px; right:64px; color:#FF6FA0; font-size:10px; transform:rotate(20deg); }
+  .hero-content{ position:relative; z-index:1; }
+  .hero-content h1{ color:#fff; font-size:34px; letter-spacing:0.01em; text-shadow:2px 3px 0 rgba(0,0,0,0.15); }
+  .hero-content .sub{ color:var(--mint-soft); }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 14px; border-radius:999px;
+    background:var(--mint); border:2px solid var(--ink);
+    font-size:12px; font-weight:900; color:var(--ink);
+    margin-bottom:16px; letter-spacing:.03em;
+    transform:rotate(-2deg);
+  }
+
+  .lede{ font-size:14px; color:#E4F7EF; line-height:1.9; margin:14px 0 4px; font-weight:600; }
+  .lede b{ color:#fff; background:rgba(79,232,179,0.35); font-weight:900; padding:0 3px; border-radius:4px; }
+
+  .steps-row{ display:flex; gap:10px; margin-bottom:24px; }
+  .step{
+    flex:1; text-align:center; background:#fff; border-radius:16px;
+    padding:16px 8px 12px; border:2px solid var(--ink); position:relative;
+    box-shadow:3px 3px 0 rgba(18,32,28,0.9);
+  }
+  .step-num{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg);
+    background:var(--mint); border:2px solid var(--ink); border-radius:999px;
+    font-size:11px; font-weight:900; padding:2px 10px; color:var(--ink);
+  }
+  .step-icon{ font-size:24px; margin:6px 0 6px; }
+  .step-label{ font-size:11px; font-weight:900; color:var(--ink); line-height:1.5; }
+  .step-sub{ font-size:10px; color:#7a8b84; margin-top:2px; font-weight:700; }
+
+  .trust-line{ text-align:center; font-size:11px; color:#8b9b94; margin-top:14px; font-weight:700; }
+  .btn{
+    display:block; width:100%; text-align:left;
+    border:2px solid var(--ink); background:#fff; border-radius:18px;
+    padding:16px 18px; margin-bottom:12px; font-size:15px; font-weight:700;
+    color:var(--ink); cursor:pointer; transition:transform .12s, box-shadow .12s, background .12s;
+    line-height:1.5;
+    box-shadow:3px 3px 0 rgba(18,32,28,0.9);
+  }
+  .btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 rgba(18,32,28,0.9); background:var(--mint-soft);}
+  .btn:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(18,32,28,0.9); }
+  .btn.na{ color:#8b9b94; font-weight:700; border-style:dashed; box-shadow:none; }
+  .primary-btn{
+    display:block; width:100%; border:2px solid var(--ink); border-radius:999px;
+    background:var(--mint);
+    color:var(--ink); font-size:17px; font-weight:900; padding:16px; cursor:pointer;
+    box-shadow:4px 4px 0 rgba(18,32,28,0.9);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .primary-btn:hover{ transform:translate(-1px,-1px); box-shadow:5px 5px 0 rgba(18,32,28,0.9); }
+  .primary-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(18,32,28,0.9); }
+  .progress-wrap{
+    background:#E9E2CC; border-radius:999px; height:12px; overflow:hidden; margin-bottom:22px;
+    border:2px solid var(--ink);
+  }
+  .progress-bar{
+    height:100%; border-radius:999px;
+    background:var(--mint);
+    transition:width .3s ease;
+  }
+  .back-btn{
+    display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:900;
+    color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:999px;
+    cursor:pointer; padding:7px 16px; margin-bottom:16px;
+    box-shadow:2px 2px 0 rgba(18,32,28,0.9);
+    transition:transform .12s, box-shadow .12s, background .12s;
+  }
+  .back-btn:hover{ background:var(--mint-soft); transform:translate(-1px,-1px); box-shadow:3px 3px 0 rgba(18,32,28,0.9); }
+  .back-btn:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(18,32,28,0.9); }
+  .back-btn[disabled]{ visibility:hidden; cursor:default; }
+  .qmeta{ font-size:12px; color:#7a8b84; font-weight:800; margin-bottom:6px; letter-spacing:.05em;}
+  .qtext{ font-size:19px; font-weight:900; margin-bottom:20px; line-height:1.6;}
+  .center{ text-align:center; }
+  .emoji-big{ font-size:52px; margin-bottom:8px; }
+
+  .type-card{
+    border-radius:22px; padding:26px 22px; color:#fff; margin-bottom:18px;
+    position:relative; overflow:hidden; border:2px solid var(--ink);
+    box-shadow:5px 5px 0 rgba(18,32,28,0.9);
+  }
+  .type-card .catch{
+    display:inline-block; font-size:11px; font-weight:900; letter-spacing:.08em;
+    text-transform:uppercase; margin-bottom:12px; padding:4px 12px; border-radius:999px;
+    background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.6);
+  }
+  .type-card .name{ font-size:27px; font-weight:900; margin-bottom:10px; }
+  .type-card .desc{ font-size:15px; line-height:1.85; opacity:.98; font-weight:500;}
+  .type-T{ background:linear-gradient(135deg,var(--T),#2E86FF); }
+  .type-C{ background:linear-gradient(135deg,var(--C),#FF3D82); }
+  .type-L{ background:linear-gradient(135deg,var(--L),#FF8A1E); }
+  .type-S{ background:linear-gradient(135deg,var(--S),#12B876); }
+  .type-T-C{ background:linear-gradient(135deg,var(--T),var(--C)); }
+  .type-T-L{ background:linear-gradient(135deg,var(--T),var(--L)); }
+  .type-T-S{ background:linear-gradient(135deg,var(--T),var(--S)); }
+  .type-C-L{ background:linear-gradient(135deg,var(--C),var(--L)); }
+  .type-C-S{ background:linear-gradient(135deg,var(--C),var(--S)); }
+  .type-L-S{ background:linear-gradient(135deg,var(--L),var(--S)); }
+
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip{
+    background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:5px 12px;
+    font-size:12px; font-weight:800;
+  }
+  .job-label{
+    display:inline-block; font-size:11px; font-weight:900; letter-spacing:.06em;
+    margin:16px 0 10px; padding:4px 12px; border-radius:999px;
+    background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.6);
+  }
+  .job-list{ display:flex; flex-direction:column; gap:10px; }
+  .job-item{
+    background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45);
+    border-radius:14px; padding:11px 14px;
+  }
+  .job-item .job-title{ font-size:13.5px; font-weight:900; margin-bottom:5px; }
+  .job-item .job-task{ font-size:12.5px; line-height:1.75; opacity:.95; font-weight:500; }
+  .section-title{
+    display:inline-block; font-size:13px; font-weight:900; color:var(--ink);
+    margin:22px 0 10px; letter-spacing:.03em;
+    background:var(--mint); padding:3px 12px; border-radius:999px; border:2px solid var(--ink);
+  }
+  .canvas-wrap{ margin:10px 0 20px; position:relative; }
+  .canvas-wrap canvas{ max-width:100%; }
+
+  .bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .bar-label{ width:132px; font-size:12px; font-weight:800; color:var(--ink); flex-shrink:0; line-height:1.4; }
+  .bar-track{ flex:1; height:16px; background:var(--bg); border:2px solid var(--ink); border-radius:999px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:999px; transition:width .5s ease; }
+  .bar-value{ width:26px; text-align:right; font-size:12px; font-weight:900; color:var(--ink); flex-shrink:0; }
+  .bar-caption{ font-size:11px; color:#7a8b84; font-weight:700; margin:2px 0 18px; line-height:1.6; }
+  .note-box{
+    background:var(--bg); border-radius:16px; padding:14px 16px; font-size:13px;
+    color:#3d4a45; line-height:1.7; margin-bottom:16px; border:2px solid var(--ink); font-weight:600;
+  }
+  .footer-actions{ display:flex; gap:10px; margin-top:18px; }
+  .footer-actions .btn{ margin-bottom:0; text-align:center; }
+  .hidden{ display:none; }
+  .share-card{
+    border-radius:22px; padding:24px; color:#fff; text-align:center;
+    background:radial-gradient(120% 140% at 30% 0%, var(--teal-dark2), var(--teal-dark));
+    margin-bottom:18px; border:2px solid var(--ink); box-shadow:5px 5px 0 rgba(18,32,28,0.9);
+    position:relative; overflow:hidden;
+  }
+  .share-card .small{ font-size:12px; opacity:.9; font-weight:700; position:relative; z-index:1; }
+  .share-card .big{ font-size:26px; font-weight:900; margin:6px 0; color:var(--mint); position:relative; z-index:1; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ============ データ定義 ============ */
+const TYPES = {
+  T: {
+    key: "T", name: "ナゾトキ探偵タイプ", catch: "物事の裏側にあるルールを見つけると燃える",
+    color: "T",
+    desc: "目の前の状況を要素に分解し、パターンや法則性を見つけ出すことに強く惹かれます。答えのない問いより、筋道を立てて解ける問いに向き合っている時に、一番集中力が高まるタイプです。",
+    industries: [
+      {job:"データアナリスト", task:"売上や利用データを複数の切り口で分解し、「なぜこの数字が動いたのか」の仮説を検証して、根拠のあるレポートにまとめる"},
+      {job:"経営企画", task:"複数の経営戦略シナリオごとに売上・利益をシミュレーションし、どの戦略が最適かを社長に提案する"},
+      {job:"Webマーケティング（データ分析寄り）", task:"広告文や画面デザインを複数パターンでABテストし、数字の差から「刺さる要素」を特定して改善案を出す"}
+    ],
+    weak: "正解のない感情的な調整が求められる場や、分析より瞬発力が優先される場では、力を発揮しにくいことがあります。"
+  },
+  C: {
+    key: "C", name: "ムードメーカータイプ", catch: "人と人との間に橋をかけると燃える",
+    color: "C",
+    desc: "場の空気を読み、一人ひとりの本音や気持ちを引き出すことに強く惹かれます。数字や仕組みより、人との関係性が動く瞬間に、一番テンションが上がるタイプです。",
+    industries: [
+      {job:"法人営業", task:"初対面の担当者の警戒心をほぐしながら本音の課題を聞き出し、そこから提案の切り口を組み立てる"},
+      {job:"人事（採用担当）", task:"面接で候補者の緊張をほぐしながら、本音の転職理由や人柄を引き出して見極める"},
+      {job:"コミュニティマネージャー", task:"SNSやイベントでユーザー同士が自然に会話する場をつくり、常連ファンを増やしていく"}
+    ],
+    weak: "黙々とした単独作業が長く続く場や、関係性を切り離して数字だけで判断する場では、物足りなさを感じやすいことがあります。"
+  },
+  L: {
+    key: "L", name: "旗振り隊長タイプ", catch: "自分が決めて、周りを動かすと燃える",
+    color: "L",
+    desc: "誰も決めていない場面で自分から方向性を示し、周りを巻き込みながら物事を前に進めることに強く惹かれます。指示を待つより、自分で舵を切っている時に、一番テンションが上がるタイプです。",
+    industries: [
+      {job:"店舗マネージャー", task:"意見がバラバラなスタッフをまとめ、日々の目標達成に向けて役割分担と進捗管理をする"},
+      {job:"Webディレクター（制作進行）", task:"クライアントの要望とエンジニア・デザイナーの間に立ち、納期までに全体を前に進める"},
+      {job:"イベント運営責任者", task:"会場・出演者・スタッフなど複数の関係者を巻き込みながら、当日までのタスクを割り振り進行を管理する"}
+    ],
+    weak: "既に決まったルールに従うだけの場や、裁量がほとんど無い場では、窮屈さを感じやすいことがあります。"
+  },
+  S: {
+    key: "S", name: "縁の下の力持ちタイプ", catch: "抜け漏れなく仕組みを回すと燃える",
+    color: "S",
+    desc: "地道な実務を最後まで丁寧にやり切り、組織のスキマを埋めて全体を安定させることに強く惹かれます。目立つ成果より、ミスなく物事が回っていること自体に、一番満足感を覚えるタイプです。",
+    industries: [
+      {job:"経理", task:"日々の伝票や請求書を正確に処理し、月末には数字のズレを一つずつ突き止めて帳簿を合わせる"},
+      {job:"総務", task:"備品・契約・オフィス環境など社内の細かい困りごとを一手に引き受け、誰も気づかないところで会社を回す"},
+      {job:"人事労務", task:"入退社の手続きや給与計算を漏れなく処理し、社員が安心して働ける土台を整える"}
+    ],
+    weak: "正解が無く即興の判断が求められる場や、方針が頻繁に変わる不安定な場では、疲れやすいことがあります。"
+  },
+  "T-C": {
+    key: "T-C", name: "カウンセラータイプ", catch: "考えを整理して、相手が「そうそう、それ」と思える言葉にすると燃える",
+    color: "T-C",
+    desc: "物事を構造的に理解する力と、人との対話から本音を引き出す力の両方を併せ持ちます。分析するだけで終わらせず、それを人に伝え、対話を通じてさらに深めていく過程に強く惹かれるタイプです。",
+    industries: [
+      {job:"人材紹介のキャリアアドバイザー", task:"求職者の話を深掘りしながら本人も気づいていない強み・軸を言語化し、合う求人とマッチングする"},
+      {job:"Webディレクター（UI/UX改善）", task:"利用データとユーザーインタビューの両方から「なぜ使われないか」を突き止め、改善案を設計する"},
+      {job:"商品企画（ファン向けマーケティング）", task:"ファンの熱量がどこに向いているかを深掘りし、その熱を最大化する商品や企画を設計する"}
+    ],
+    weak: "じっくり考える時間も人と話す時間も奪われるような、慌ただしいだけの環境では消耗しやすいことがあります。"
+  },
+  "T-L": {
+    key: "T-L", name: "軍師タイプ", catch: "考え抜いた策で、皆を動かすと燃える",
+    color: "T-L",
+    desc: "物事を分析し筋道を立てて考える力と、自らの判断で方向性を示し周りを動かす力の両方を併せ持ちます。感覚ではなく根拠を持って意思決定し、その上で自分が旗を振ることに強く惹かれるタイプです。",
+    industries: [
+      {job:"営業企画", task:"営業データから勝ちパターンを見つけ出し、その型をチームに落とし込んで実行させる"},
+      {job:"新規事業アシスタント", task:"市場データをもとに仮説を立て、小さく試しながらチームを巻き込んで事業化を進める"},
+      {job:"プロジェクトマネージャー（Web/IT）", task:"進行中に出てきた課題を分析して原因を特定し、チームの動き方を再設計して立て直す"}
+    ],
+    weak: "根拠が揃わない中で即断即決を求められる場や、自分の裁量が全く無い場では、力を発揮しにくいことがあります。"
+  },
+  "T-S": {
+    key: "T-S", name: "職人タイプ", catch: "筋道を立てて考えたことを、寸分の狂いなく仕上げると燃える",
+    color: "T-S",
+    desc: "物事を論理的に整理する力と、それを地道に正確に実行し続ける力の両方を併せ持ちます。アイデアを出すだけでなく、細部まで詰めて狂いなく実現することに強く惹かれるタイプです。",
+    industries: [
+      {job:"予実管理", task:"毎月の予算と実績のズレを分析し、原因を特定して改善策を現場に共有する"},
+      {job:"社内SE（業務改善）", task:"現場の非効率な作業フローを分析し、ツール導入やルール変更で無駄を削る"},
+      {job:"品質管理（QA）", task:"決められた基準に沿って製品やサービスを一つずつ検証し、抜け漏れのある工程を仕組みごと直す"}
+    ],
+    weak: "論理的な裏付けがないまま、勢いや感覚だけで進める場では、居心地の悪さを感じやすいことがあります。"
+  },
+  "C-L": {
+    key: "C-L", name: "応援団長タイプ", catch: "人の気持ちを盛り上げながら、みんなを動かすと燃える",
+    color: "C-L",
+    desc: "人との関係性を大切にする力と、自ら方向性を示して周りを引っ張る力の両方を併せ持ちます。トップダウンで指示するのではなく、一人ひとりの気持ちを汲み取りながら巻き込んでいくことに強く惹かれるタイプです。",
+    industries: [
+      {job:"営業マネージャー", task:"チームの士気が落ちた時に鼓舞し、成功事例を共有して他のメンバーのやる気に火をつける"},
+      {job:"イベント・販促企画", task:"巻き込む人を鼓舞しながら、当日の熱量を作り出す場を設計・運営する"},
+      {job:"研修トレーナー", task:"受講者を巻き込みながら場を盛り上げ、行動が変わるところまで背中を押す"}
+    ],
+    weak: "人間関係を無視した機械的な意思決定を求められる場では、窮屈さを感じやすいことがあります。"
+  },
+  "C-S": {
+    key: "C-S", name: "世話焼きタイプ", catch: "人を気にかけながら、こまめに支えると燃える",
+    color: "C-S",
+    desc: "人との関係を大切にする力と、地道な実務で組織を支える力の両方を併せ持ちます。目立つ役割でなくても、周りの人が安心して過ごせるように、関係性と実務の両面から支えることに強く惹かれるタイプです。",
+    industries: [
+      {job:"カスタマーサクセス", task:"顧客の小さな違和感にも先回りして連絡し、使い方に伴走しながら信頼関係を積み上げる"},
+      {job:"人事総務", task:"社員一人ひとりの困りごとに先回りして気づき、事務手続きも漏れなくフォローする"},
+      {job:"秘書・アシスタント", task:"上司や関係者の状況を先回りして把握し、頼まれる前に必要な準備を整える"}
+    ],
+    weak: "人と関わる時間がなく、機械的な作業だけが続く環境では、物足りなさを感じやすいことがあります。"
+  },
+  "L-S": {
+    key: "L-S", name: "現場監督タイプ", catch: "自分も現場で手を動かしながら、仕上げると燃える",
+    color: "L-S",
+    desc: "自ら方向性を決めて動く力と、実務を丁寧にやり切る力の両方を併せ持ちます。大きな絵を描くだけでなく、自分自身も現場で手を動かしながら物事を前に進めることに強く惹かれるタイプです。",
+    industries: [
+      {job:"店舗・工場の現場責任者", task:"日々のオペレーションが滞りなく回るよう細部までチェックしながら、スタッフの動きを差配する"},
+      {job:"制作進行・生産管理", task:"複数の作業工程の進捗を細かく管理し、遅れが出そうな箇所を早めに調整する"},
+      {job:"PMO（進行管理）", task:"複数プロジェクトの進捗を横断で管理し、遅延や抜け漏れを早期に拾って調整する"}
+    ],
+    weak: "現場から離れた抽象的な議論だけが続く場や、実務を任せてもらえない場では、物足りなさを感じやすいことがあります。"
+  }
+};
+
+const OPT_LABEL = { T:"A", C:"B", L:"C", S:"D", N:"E" };
+
+const SITUATIONS = [
+{ name:"友人との飲み会", phases:[
+  { label:"計画", q:"気の合う友人との飲み会を企画するなら、一番テンションが上がる瞬間は？", opts:[
+    {t:"T", text:"メンバーの好みや予定から、最適な店・条件を考えている時"},
+    {t:"C", text:"内気な人も話しやすい空気を作って、みんなが話している様子を見ている時"},
+    {t:"L", text:"自分から「行こう」と言い出して、それが形になっていく時"},
+    {t:"S", text:"予約や段取りを抜け漏れなく整えて、当日スムーズに進める時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"実行", q:"少人数の飲み会で、当日一番楽しいと感じる瞬間は？", opts:[
+    {t:"T", text:"会話の中で話の筋道や共通点を整理して、盛り上がる話題を見つけている時"},
+    {t:"C", text:"一人ひとりの話をじっくり聞いて、本音を引き出せている時"},
+    {t:"L", text:"場の空気を仕切って、全体を盛り上げている時"},
+    {t:"S", text:"会計や次の店の手配など、裏側を淡々とこなしている時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"飲み会の後、一番満足感が残るのはどんな時？", opts:[
+    {t:"T", text:"話の内容を振り返って、新しい発見や気づきがあった時"},
+    {t:"C", text:"誰かと深く分かり合えたと感じられた時"},
+    {t:"L", text:"自分が企画・主導した会が良い雰囲気で終わった時"},
+    {t:"S", text:"大きなトラブルもなく、円滑に進行できた時"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"職場の忘年会・懇親会", phases:[
+  { label:"計画", q:"幹事を任されたとして、一番気合が入る準備は？", opts:[
+    {t:"T", text:"出席者の好みや予算を分析して、最適なお店・企画を考える"},
+    {t:"C", text:"みんなが楽しめるよう、事前に一人ひとりの近況や好みをリサーチする"},
+    {t:"L", text:"全体の企画・進行内容を自分の采配で決めていく"},
+    {t:"S", text:"会場予約や集金など、抜け漏れのない実務を淡々と進める"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"実行", q:"忘年会の当日、一番やりがいを感じる瞬間は？", opts:[
+    {t:"T", text:"話題や座席配置を工夫して、会話が弾む仕掛けが機能した時"},
+    {t:"C", text:"普段話さない人同士が打ち解けている様子を見た時"},
+    {t:"L", text:"挨拶や進行を仕切って、場を盛り上げられた時"},
+    {t:"S", text:"トラブルなく時間通りに進行を回せた時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"忘年会が終わった後、一番満足感が残るのは？", opts:[
+    {t:"T", text:"良い企画だったと後から評価された時"},
+    {t:"C", text:"参加者から個人的に感謝や好意的な感想を伝えられた時"},
+    {t:"L", text:"自分が仕切った会だと周りに認識された時"},
+    {t:"S", text:"大きなミスなく無事に終えられたこと自体"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"新しいプロジェクト", phases:[
+  { label:"着手", q:"プロジェクトが始まったばかりの今、一番テンションが上がるのは？", opts:[
+    {t:"T", text:"現状データや情報を分析して、勝ち筋の仮説を立てている時"},
+    {t:"C", text:"関係者と対話しながら、期待値やニーズをすり合わせている時"},
+    {t:"L", text:"自分で方向性を決めて、チームを巻き込み始めている時"},
+    {t:"S", text:"タスクを洗い出し、抜け漏れなく段取りを組んでいる時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"進行中", q:"プロジェクトが進んでいく中、一番やりがいを感じる瞬間は？", opts:[
+    {t:"T", text:"想定通りにデータや結果からパターンが見えてきた時"},
+    {t:"C", text:"チームメンバーと信頼関係が深まっていくのを感じる時"},
+    {t:"L", text:"自分の判断でチームが前進しているのを実感する時"},
+    {t:"S", text:"細かい調整や後処理をこなし、物事が滞りなく進む時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"完了後", q:"プロジェクトが一段落した後、一番達成感があるのは？", opts:[
+    {t:"T", text:"立てた仮説や分析が正しかったと証明された時"},
+    {t:"C", text:"チームやクライアントと良い関係を築けたこと"},
+    {t:"L", text:"自分が主導して成果を出せたと言えること"},
+    {t:"S", text:"大きなトラブルなくやり切れたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"職場のトラブル対応", phases:[
+  { label:"発覚時", q:"トラブルが発覚した瞬間、一番自然に体が動くのは？", opts:[
+    {t:"T", text:"まず原因を切り分けて、構造的に整理しようとする"},
+    {t:"C", text:"関係者に連絡し、状況や感情を丁寧に確認しようとする"},
+    {t:"L", text:"自分が矢面に立って、判断・指示を出そうとする"},
+    {t:"S", text:"被害を最小化するため、粛々と後処理を始めようとする"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"対応中", q:"対応の最中、一番集中力が高まるのは？", opts:[
+    {t:"T", text:"原因究明のために情報を突き合わせている時"},
+    {t:"C", text:"関係者の不安を汲み取りながら説明・調整している時"},
+    {t:"L", text:"全体の対応方針を決めて指揮している時"},
+    {t:"S", text:"再発防止の仕組みや手順を整えている時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"収束後", q:"トラブルが収束した後、一番安堵・達成感があるのは？", opts:[
+    {t:"T", text:"根本原因が明確になり、論理的に説明がついた時"},
+    {t:"C", text:"関係者との信頼関係が壊れずに済んだ時"},
+    {t:"L", text:"自分の判断でうまく収められたと言えること"},
+    {t:"S", text:"二度と同じことが起きない仕組みを作れたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"友人との旅行の幹事", phases:[
+  { label:"計画", q:"旅行の計画段階で一番テンションが上がるのは？", opts:[
+    {t:"T", text:"予算やスケジュールを比較して、最適なプランを組み立てる時"},
+    {t:"C", text:"みんなの好みを聞きながら、全員が楽しめる内容にすり合わせる時"},
+    {t:"L", text:"「ここに行こう」と自分が言い出して、それが実現していく時"},
+    {t:"S", text:"予約や手配をミスなく整えていく時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"当日", q:"旅行の当日、一番楽しいと感じる瞬間は？", opts:[
+    {t:"T", text:"計画通りに、あるいは予想外の発見をしながら効率よく回れている時"},
+    {t:"C", text:"みんなでワイワイ盛り上がっている空気そのもの"},
+    {t:"L", text:"自分の判断で臨機応変にプランを調整し、うまく回せている時"},
+    {t:"S", text:"忘れ物や遅延なく、スムーズに進行できている時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"旅行が終わった後、一番満足感が残るのは？", opts:[
+    {t:"T", text:"効率よく無駄なく良いプランを組めたという手応え"},
+    {t:"C", text:"みんなと深い時間を過ごせたという実感"},
+    {t:"L", text:"自分が企画した旅行がみんなに喜ばれたこと"},
+    {t:"S", text:"大きなトラブルもなく無事に終えられたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"趣味・サークルの運営", phases:[
+  { label:"企画", q:"集まりを企画するとして、一番やる気が出る作業は？", opts:[
+    {t:"T", text:"企画内容やルールを練って、面白い仕組みを考える"},
+    {t:"C", text:"メンバー一人ひとりに声をかけ、参加を呼びかける"},
+    {t:"L", text:"全体の方向性を決めて、みんなを巻き込んでいく"},
+    {t:"S", text:"場所の確保や道具の準備など、裏方の実務を整える"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"当日", q:"集まりの当日、一番テンションが上がる瞬間は？", opts:[
+    {t:"T", text:"考えた企画やルールが狙い通りに機能している時"},
+    {t:"C", text:"メンバー同士が仲良くなっている様子を見ている時"},
+    {t:"L", text:"自分の判断で場を仕切り、うまく回せている時"},
+    {t:"S", text:"準備した通りに滞りなく進行できている時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"集まりが終わった後、一番嬉しいのは？", opts:[
+    {t:"T", text:"考えた企画が「面白かった」と評価された時"},
+    {t:"C", text:"メンバーから「楽しかった、また誘って」と言われた時"},
+    {t:"L", text:"自分が主催者として認識され、頼られること"},
+    {t:"S", text:"準備や運営に不備がなかったと自分で納得できること"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"家族・親戚の集まり", phases:[
+  { label:"計画", q:"家族・親戚の集まりを取りまとめるとして、一番自然にやるのは？", opts:[
+    {t:"T", text:"誰がいつ来られるか、予算はどれくらいかを整理して計画を立てる"},
+    {t:"C", text:"一人ひとりに連絡して、近況を聞きながら都合をすり合わせる"},
+    {t:"L", text:"「今年はこうしよう」と自分から提案して引っ張っていく"},
+    {t:"S", text:"買い出しや準備など、当日の実務を黙々とこなす"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"当日", q:"集まりの当日、一番自分らしいと感じる役割は？", opts:[
+    {t:"T", text:"話題や進行を整理して、場をスムーズに進める役"},
+    {t:"C", text:"一人ひとりと個別に話し込み、深い会話をする役"},
+    {t:"L", text:"場を仕切り、みんなをまとめる役"},
+    {t:"S", text:"料理や片付けなど、裏方として支える役"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"集まりが終わった後、一番満足感があるのは？", opts:[
+    {t:"T", text:"段取りよく計画通りに進められたこと"},
+    {t:"C", text:"家族・親戚と深く話せたこと"},
+    {t:"L", text:"自分が中心になって場を作れたこと"},
+    {t:"S", text:"誰にも負担をかけず、無事に終えられたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"友人の困り事の手伝い", phases:[
+  { label:"気づいた時", q:"友人が困っていると知った時、一番自然に取る行動は？", opts:[
+    {t:"T", text:"状況を整理して、原因や解決策を一緒に考える"},
+    {t:"C", text:"まず話を聞いて、気持ちに寄り添う"},
+    {t:"L", text:"「こうしよう」と具体的な提案をして動かす"},
+    {t:"S", text:"手を動かして、実務的な作業を手伝う"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"手伝い中", q:"手伝っている最中、一番やりがいを感じるのは？", opts:[
+    {t:"T", text:"効率的なやり方を見つけて、作業がスムーズに進む時"},
+    {t:"C", text:"友人が安心した様子を見せてくれる時"},
+    {t:"L", text:"自分の判断で物事を前に進められている時"},
+    {t:"S", text:"地道な作業を最後まできっちりやり切っている時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"手伝いが終わった後、一番嬉しいのは？", opts:[
+    {t:"T", text:"良いアイデア・解決策を出せたこと"},
+    {t:"C", text:"「ありがとう、助かった」と気持ちを伝えられたこと"},
+    {t:"L", text:"自分が主導して状況を動かせたこと"},
+    {t:"S", text:"最後まで責任を持ってやり遂げられたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"学生時代の文化祭・イベント", phases:[
+  { label:"準備期間", q:"文化祭やイベントの準備期間、一番熱が入ったのは？", opts:[
+    {t:"T", text:"企画内容やアイデアを練っている時"},
+    {t:"C", text:"クラスやチームのみんなと話し合いながら決めていく時"},
+    {t:"L", text:"リーダーとして方向性を決め、みんなを動かす時"},
+    {t:"S", text:"道具や資料の準備など、裏方の作業をこなす時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"本番", q:"本番当日、一番テンションが上がった瞬間は？", opts:[
+    {t:"T", text:"考えた企画が思った通りに機能した時"},
+    {t:"C", text:"みんなで一体感を持って盛り上がれた時"},
+    {t:"L", text:"自分の号令でみんなが動いてくれた時"},
+    {t:"S", text:"トラブルなく裏方の仕事をやり切れた時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"終わった後、一番印象に残っているのは？", opts:[
+    {t:"T", text:"自分のアイデアが評価されたこと"},
+    {t:"C", text:"みんなと仲が深まったこと"},
+    {t:"L", text:"自分がリーダーとして引っ張れたこと"},
+    {t:"S", text:"地味だけど誰かが自分に感謝してくれたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]},
+{ name:"初対面が多い交流会", phases:[
+  { label:"参加時", q:"初対面の人が多い場に参加するとして、一番自然に取る行動は？", opts:[
+    {t:"T", text:"参加者の属性や話題を観察して、共通点を探る"},
+    {t:"C", text:"積極的に話しかけて、いろんな人と交流する"},
+    {t:"L", text:"場を仕切ったり、紹介役を買って出る"},
+    {t:"S", text:"飲み物や軽食の準備など、裏で場を支える"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"最中", q:"その場で一番楽しいと感じる瞬間は？", opts:[
+    {t:"T", text:"話していて面白い視点や発見があった時"},
+    {t:"C", text:"誰かと意気投合して盛り上がった時"},
+    {t:"L", text:"自分が場の中心になって話を引っ張れている時"},
+    {t:"S", text:"困っている人に気づいて、さりげなくフォローできた時"},
+    {t:"N", text:"どれにも当てはまらない"} ]},
+  { label:"事後", q:"交流会が終わった後、一番満足感があるのは？", opts:[
+    {t:"T", text:"新しい知識や視点を得られたこと"},
+    {t:"C", text:"新しい友人・つながりができたこと"},
+    {t:"L", text:"自分が場を盛り上げる存在になれたこと"},
+    {t:"S", text:"誰にも気を遣わせず、円滑に場を支えられたこと"},
+    {t:"N", text:"どれにも当てはまらない"} ]}
+]}
+];
+
+// フラット化：30問
+const QUESTIONS = [];
+SITUATIONS.forEach((sit, si) => {
+  sit.phases.forEach((ph, pi) => {
+    QUESTIONS.push({ situationIndex: si, situationName: sit.name, phaseLabel: ph.label, q: ph.q, opts: ph.opts });
+  });
+});
+
+/* ============ 状態 ============ */
+let state = { screen: "intro", qIndex: 0, answers: [] }; // answers: array of {t}
+
+function resetState(){ state = { screen: "intro", qIndex: 0, answers: [] }; }
+
+/* ============ 集計ロジック ============ */
+function computeResults() {
+  const situationResult = []; // per situation: confirmed type or null
+  let naCount = 0;
+
+  for (let si = 0; si < SITUATIONS.length; si++) {
+    const votes = state.answers.filter(a => a.situationIndex === si).map(a => a.t);
+    const tally = {};
+    votes.forEach(v => { tally[v] = (tally[v]||0) + 1; if (v === "N") naCount++; });
+    let confirmed = null;
+    Object.keys(tally).forEach(k => { if (tally[k] >= 2) confirmed = k; });
+    situationResult.push(confirmed && confirmed !== "N" ? confirmed : null);
+  }
+
+  const typeCounts = { T:0, C:0, L:0, S:0 };
+  situationResult.forEach(r => { if (r) typeCounts[r]++; });
+
+  const confirmedSituations = situationResult.filter(r => r).length;
+
+  // 1位が僅差（差1以内）の場合は複合タイプ（4C2=6通り）として扱う
+  const ORDER = ["T","C","L","S"];
+  const sorted = ORDER.map(k => ({ k, v: typeCounts[k] })).sort((a,b) => b.v - a.v);
+  const topVal = sorted[0].v;
+
+  let primary = null, isDual = false, leadCount = topVal;
+  if (topVal > 0) {
+    const secondVal = sorted[1].v;
+    if (topVal - secondVal <= 1 && secondVal > 0) {
+      // 僅差の2つを、T/C/L/Sの定義順に並べてキー化（例: "T-C"）
+      const pair = ORDER.filter(k => k === sorted[0].k || k === sorted[1].k);
+      primary = pair.join("-");
+      isDual = true;
+      leadCount = Math.max(topVal, secondVal); // 表示上は多い方の回数を使う
+    } else {
+      primary = sorted[0].k;
+    }
+  }
+
+  const stability = (primary && confirmedSituations > 0) ? (leadCount / confirmedSituations) : 0;
+  const naRate = naCount / 30;
+
+  return { typeCounts, situationResult, confirmedSituations, primary, isDual, stability, naRate };
+}
+
+/* ============ 描画 ============ */
+const app = document.getElementById("app");
+
+function render(){
+  if (state.screen === "intro") return renderIntro();
+  if (state.screen === "question") return renderQuestion();
+  if (state.screen === "result") return renderResult();
+}
+
+function renderIntro(){
+  app.innerHTML = `
+    <div class="hero-wrap">
+      <div class="confetti cf1">●</div>
+      <div class="confetti cf2">✦</div>
+      <div class="confetti cf3">●</div>
+      <div class="sticker st1">✌️</div>
+      <div class="sticker st2">👍</div>
+      <div class="sticker st3">🤙</div>
+      <div class="sticker st4">👋</div>
+      <div class="sticker st5">🔥</div>
+      <div class="sticker st6">💡</div>
+      <div class="hero-content">
+        <div class="kicker">✨ 3分でわかる自己診断</div>
+        <h1>じぶんトリセツ</h1>
+        <div class="sub">あなたの本質的な強みを見つけます。</div>
+        <div class="lede">
+          「強みは？」と聞かれても、うまく言葉にできない。それは、探し方が違うだけかもしれません。<b>思わずテンションが上がった瞬間</b>を辿っていくと、自分でも気づいていなかった"得意"が見えてきます。
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">👆</div>
+        <div class="step-label">全問タップ</div>
+        <div class="step-sub">文章入力なし</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">⏱️</div>
+        <div class="step-label">約3〜5分</div>
+        <div class="step-sub">30の質問</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎁</div>
+        <div class="step-label">タイプ診断</div>
+        <div class="step-sub">活かせる仕事つき</div>
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="startQuiz()">はじめる ▶</button>
+    <div class="trust-line">🔒 回答はこの画面内だけで完結し、どこにも送信・保存されません</div>
+  `;
+}
+
+const LETTERS = ["A","B","C","D","E"];
+
+function shuffle(arr){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(){
+  state.screen = "question";
+  state.qIndex = 0;
+  // T/C/L/Sの並び順だけシャッフル（位置バイアス防止）。「どれにも当てはまらない」は常にE固定
+  state.shuffledOptions = QUESTIONS.map(q => {
+    const main = q.opts.filter(o => o.t !== "N");
+    const na = q.opts.filter(o => o.t === "N");
+    return [...shuffle(main), ...na];
+  });
+  render();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.qIndex];
+  const opts = state.shuffledOptions[state.qIndex];
+  const progress = Math.round((state.qIndex) / QUESTIONS.length * 100);
+  app.innerHTML = `
+    <button class="back-btn" ${state.qIndex===0?"disabled":""} onclick="goBack()">← 一つ前に戻る</button>
+    <div class="progress-wrap"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <div class="qmeta">Q${state.qIndex+1} / ${QUESTIONS.length} ・ ${q.situationName}（${q.phaseLabel}）</div>
+    <div class="qtext">${q.q}</div>
+    ${opts.map((o, i) => `
+      <div class="btn ${o.t==='N'?'na':''}" onclick="answer('${o.t}')">${LETTERS[i]}. ${o.text}</div>
+    `).join("")}
+  `;
+}
+
+function answer(t){
+  state.answers.push({ situationIndex: QUESTIONS[state.qIndex].situationIndex, t });
+  if (state.qIndex < QUESTIONS.length - 1) {
+    state.qIndex++;
+    render();
+  } else {
+    state.screen = "result";
+    render();
+  }
+}
+
+function goBack(){
+  if (state.qIndex === 0) return;
+  state.answers.pop();
+  state.qIndex--;
+  render();
+}
+
+function renderResult(){
+  const r = computeResults();
+  if (!r.primary){
+    app.innerHTML = `
+      <h1>じぶんトリセツ</h1>
+      <div class="note-box">はっきりした型が見えませんでした。もう一度、実際の記憶を思い出しながら答えてみると変わるかもしれません。</div>
+      <button class="primary-btn" onclick="resetState(); render();">もう一度診断する</button>
+    `;
+    return;
+  }
+  const p = TYPES[r.primary];
+  const stabilityPct = Math.round(r.stability * 100);
+  let stabilityMsg;
+  if (r.isDual) {
+    stabilityMsg = `10個中${r.confirmedSituations}個の場面で型が確定し、その中で2つの型がほぼ同じくらいの頻度で1位でした。どちらか一方に決まっているというより、状況に応じて2つの顔を使い分けている複合的なタイプと言えそうです。`;
+  } else if (r.stability >= 0.7) {
+    stabilityMsg = `10個中${r.confirmedSituations}個の場面で型が確定し、そのうち${stabilityPct}%が${p.name}という結果でした。場面を問わず一貫して出やすい、コアの強い特徴と言えそうです。`;
+  } else {
+    stabilityMsg = `10個中${r.confirmedSituations}個の場面で型が確定し、${p.name}が最多でしたが、場面によって違う顔も見せているようです。状況次第で発揮のされ方が変わるタイプかもしれません。`;
+  }
+
+  const naWarn = r.naRate >= 0.3
+    ? `<div class="note-box">「どれにも当てはまらない」の回答が${Math.round(r.naRate*100)}%ありました。用意したシチュエーションがあなたの実生活とあまり噛み合っていない可能性があります。参考程度に見てください。</div>`
+    : "";
+
+  app.innerHTML = `
+    <div class="badge">RESULT</div>
+    <h1 style="font-size:20px;">あなたのじぶんトリセツ</h1>
+    <div class="share-card">
+      <div class="small">あなたは...</div>
+      <div class="big">${p.name}</div>
+      <div class="small">${p.catch}</div>
+    </div>
+
+    <div class="type-card type-${p.color}">
+      <div class="catch">こんな特徴があります</div>
+      <div class="desc">${p.desc}</div>
+      <div class="job-label">こんな仕事で力を発揮しやすい</div>
+      <div class="job-list">${p.industries.map(i=>`<div class="job-item"><div class="job-title">${i.job}</div><div class="job-task">${i.task}</div></div>`).join("")}</div>
+    </div>
+
+    <div class="section-title">4タイプのバランス</div>
+    <div class="canvas-wrap" id="barChartWrap"></div>
+    <div class="bar-caption">数字は「10個の場面のうち、その型が優勢だった回数」です。他の人と比べた高い・低いではなく、<b style="color:var(--ink);">あなた自身が持つ4つの型の中で、どれが相対的に出やすいか</b>を表しています。他の人のグラフと形を比べるものではありません。</div>
+
+    <div class="section-title">場面ごとの一貫性</div>
+    <div class="note-box">${stabilityMsg}</div>
+    ${naWarn}
+
+    <div class="section-title">こんな場面は少し苦手かも</div>
+    <div class="note-box">${TYPES[r.primary].weak}</div>
+
+    <div class="footer-actions">
+      <div class="btn" style="flex:1; text-align:center;" onclick="resetState(); render();">もう一度診断する</div>
+    </div>
+  `;
+
+  document.getElementById("barChartWrap").innerHTML = barChartHTML([
+    { key:"T", label:"ナゾトキ探偵(T)", value:r.typeCounts.T, color:"var(--T)" },
+    { key:"C", label:"ムードメーカー(C)", value:r.typeCounts.C, color:"var(--C)" },
+    { key:"L", label:"旗振り隊長(L)", value:r.typeCounts.L, color:"var(--L)" },
+    { key:"S", label:"縁の下の力持ち(S)", value:r.typeCounts.S, color:"var(--S)" },
+  ]);
+}
+
+/* ============ 簡易棒グラフ（外部ライブラリ不使用） ============ */
+function barChartHTML(items, max = 10) {
+  return items.map(it => `
+    <div class="bar-row">
+      <div class="bar-label">${it.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(it.value / max * 100)}%; background:${it.color};"></div></div>
+      <div class="bar-value">${it.value}</div>
+    </div>
+  `).join("");
+}
+
+render();
+</script>
+</body>
+</html>
