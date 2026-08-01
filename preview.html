@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>じぶんトリセツ診断（改善案）</title>
+<style>
+  :root{
+    --T:#4FA6FF; --T2:#B9DDFF;
+    --C:#FF6FA0; --C2:#FFC2D6;
+    --L:#FFA94D; --L2:#FFDCAE;
+    --S:#4FD696; --S2:#B9F5DA;
+    --ink:#12201C;
+    --bg:#F6F1E4;
+    --teal-dark:#0C332E;
+    --teal-dark2:#144E45;
+    --mint:#4FE8B3;
+    --mint-soft:#CFFCE9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Sans",sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(#e8e0c8 1.5px, transparent 1.5px);
+    background-size:18px 18px;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .app{
+    width:100%; max-width:520px;
+    background:#fff;
+    border-radius:28px;
+    border:2px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(18,32,28,0.9);
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  h1{
+    font-size:28px; margin:0 0 6px; font-weight:900;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .sub{ color:#4b5c56; font-size:15px; font-weight:700; margin-bottom:22px; line-height:1.6;}
+  .badge{
+    display:inline-block; padding:4px 14px; border-radius:999px;
+    background:var(--mint); font-size:12px; font-weight:800; color:var(--ink);
+    margin-bottom:14px; border:2px solid var(--ink);
+  }
+
+  .hero-wrap{
+    position:relative; padding:30px 20px 32px; margin:-32px -26px 22px;
+    background:
+      radial-gradient(120% 90% at 15% -10%, rgba(79,232,179,0.55), transparent 55%),
+      radial-gradient(110% 100% at 100% 110%, rgba(46,134,255,0.35), transparent 60%),
+      radial-gradient(120% 100% at 20% 0%, var(--teal-dark2), var(--teal-dark));
+    overflow:hidden;
+  }
+  .sticker{
+    position:absolute; font-size:44px; z-index:0;
+    filter:drop-shadow(3px 5px 0 rgba(0,0,0,0.25));
+  }
+  .st1{ top:-10px; left:-14px; transform:rotate(-18deg); font-size:54px; }
+  .st2{ top:-16px; right:-4px; transform:rotate(14deg); font-size:48px; }
+  .st3{ bottom:-10px; left:36%; transform:rotate(8deg); font-size:38px; }
+  .st4{ bottom:8px; right:-6px; transform:rotate(-10deg); font-size:46px; }
+  .st5{ top:44%; right:-14px; transform:rotate(12deg); font-size:26px; opacity:.85; }
+  .st6{ bottom:-6px; left:-10px; transform:rotate(-8deg); font-size:26px; opacity:.85; }
+  .confetti{ position:absolute; z-index:0; font-weight:900; }
+  .cf1{ top:8px; left:66px; color:#FFD84D; font-size:12px; transform:rotate(12deg); }
+  .cf2{ top:12px; right:92px; color:#4FA6FF; font-size:12px; transform:rotate(-16deg); }
+  .cf3{ bottom:10px; right:64px; color:#FF6FA0; font-size:10px; transform:rotate(20deg); }
+  .hero-content{ position:relative; z-index:1; }
+  .hero-content h1{ color:#fff; font-size:34px; letter-spacing:0.01em; text-shadow:2px 3px 0 rgba(0,0,0,0.15); }
+  .hero-content .sub{ color:var(--mint-soft); }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 14px; border-radius:999px;
+    background:var(--mint); border:2px solid var(--ink);
+    font-size:12px; font-weight:900; color:var(--ink);
+    margin-bottom:16px; letter-spacing:.03em;
+    transform:rotate(-2deg);
+  }
+
+  .lede{ font-size:14px; color:#E4F7EF; line-height:1.9; margin:14px 0 4px; font-weight:600; }
+  .lede b{ color:#fff; background:rgba(79,232,179,0.35); font-weight:900; padding:0 3px; border-radius:4px; }
+
+  .steps-row{ display:flex; gap:10px; margin-bottom:24px; }
+  .step{
+    flex:1; text-align:center; background:#fff; border-radius:16px;
+    padding:16px 8px 12px; border:2px solid var(--ink); position:relative;
+    box-shadow:3px 3px 0 rgba(18,32,28,0.9);
+  }
+  .step-num{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg);
+    background:var(--mint); border:2px solid var(--ink); border-radius:999px;
+    font-size:11px; font-weight:900; padding:2px 10px; color:var(--ink);
+  }
+  .step-icon{ font-size:24px; margin:6px 0 6px; }
+  .step-label{ font-size:11px; font-weight:900; color:var(--ink); line-height:1.5; }
+  .step-sub{ font-size:10px; color:#7a8b84; margin-top:2px; font-weight:700; }
+
+  .trust-line{ text-align:center; font-size:11px; color:#8b9b94; margin-top:14px; font-weight:700; }
+  .btn{
+    display:block; width:100%; text-align:left;
+    border:2px solid var(--ink); background:#fff; border-radius:18px;
+    padding:16px 18px; margin-bottom:12px; font-size:15px; font-weight:700;
+    color:var(--ink); cursor:pointer; transition:transform .12s, box-shadow .12s, background .12s;
+    line-height:1.5;
+    box-shadow:3px 3px 0 rgba(18,32,28,0.9);
+  }
+  .btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 rgba(18,32,28,0.9); background:var(--mint-soft);}
+  .btn:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(18,32,28,0.9); }
+  .btn.na{ color:#8b9b94; font-weight:700; border-style:dashed; box-shadow:none; }
+  .primary-btn{
+    display:block; width:100%; border:2px solid var(--ink); border-radius:999px;
+    background:var(--mint);
+    color:var(--ink); font-size:17px; font-weight:900; padding:16px; cursor:pointer;
+    box-shadow:4px 4px 0 rgba(18,32,28,0.9);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .primary-btn:hover{ transform:translate(-1px,-1px); box-shadow:5px 5px 0 rgba(18,32,28,0.9); }
+  .primary-btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(18,32,28,0.9); }
+  .progress-wrap{
+    background:#E9E2CC; border-radius:999px; height:12px; overflow:hidden; margin-bottom:22px;
+    border:2px solid var(--ink);
+  }
+  .progress-bar{
+    height:100%; border-radius:999px;
+    background:var(--mint);
+    transition:width .3s ease;
+  }
+  .back-btn{
+    display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800;
+    color:#7a8b84; background:none; border:none; cursor:pointer; padding:2px 0; margin-bottom:10px;
+  }
+  .back-btn:hover{ color:var(--ink); }
+  .back-btn[disabled]{ visibility:hidden; cursor:default; }
+  .qmeta{ font-size:12px; color:#7a8b84; font-weight:800; margin-bottom:6px; letter-spacing:.05em;}
+  .qtext{ font-size:19px; font-weight:900; margin-bottom:20px; line-height:1.6;}
+  .center{ text-align:center; }
+  .emoji-big{ font-size:52px; margin-bottom:8px; }
+
+  .type-card{
+    border-radius:22px; padding:26px 22px; color:#fff; margin-bottom:18px;
+    position:relative; overflow:hidden; border:2px solid var(--ink);
+    box-shadow:5px 5px 0 rgba(18,32,28,0.9);
+  }
+  .type-card .catch{
+    display:inline-block; font-size:11px; font-weight:900; letter-spacing:.08em;
+    text-transform:uppercase; margin-bottom:12px; padding:4px 12px; border-radius:999px;
+    background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.6);
+  }
+  .type-card .name{ font-size:27px; font-weight:900; margin-bottom:10px; }
+  .type-card .desc{ font-size:15px; line-height:1.85; opacity:.98; font-weight:500;}
+  .type-T{ background:linear-gradient(135deg,var(--T),#2E86FF); }
+  .type-C{ background:linear-gradient(135deg,var(--C),#FF3D82); }
+  .type-L{ background:linear-gradient(135deg,var(--L),#FF8A1E); }
+  .type-S{ background:linear-gradient(135deg,var(--S),#12B876); }
+  .type-T-C{ background:linear-gradient(135deg,var(--T),var(--C)); }
+  .type-T-L{ background:linear-gradient(135deg,var(--T),var(--L)); }
+  .type-T-S{ background:linear-gradient(135deg,var(--T),var(--S)); }
+  .type-C-L{ background:linear-gradient(135deg,var(--C),var(--L)); }
+  .type-C-S{ background:linear-gradient(135deg,var(--C),var(--S)); }
+  .type-L-S{ background:linear-gradient(135deg,var(--L),var(--S)); }
+
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip{
+    background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:5px 12px;
+    font-size:12px; font-weight:800;
+  }
+  .job-label{
+    display:inline-block; font-size:11px; font-weight:900; letter-spacing:.06em;
+    margin:16px 0 10px; padding:4px 12px; border-radius:999px;
+    background:rgba(255,255,255,0.22); border:1.5px solid rgba(255,255,255,0.6);
+  }
+  .job-list{ display:flex; flex-direction:column; gap:10px; }
+  .job-item{
+    background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45);
+    border-radius:14px; padding:11px 14px;
+  }
+  .job-item .job-title{ font-size:13.5px; font-weight:900; margin-bottom:5px; }
+  .job-item .job-task{ font-size:12.5px; line-height:1.75; opacity:.95; font-weight:500; }
+  .section-title{
+    display:inline-block; font-size:13px; font-weight:900; color:var(--ink);
+    margin:22px 0 10px; letter-spacing:.03em;
+    background:var(--mint); padding:3px 12px; border-radius:999px; border:2px solid var(--ink);
+  }
+  .canvas-wrap{ margin:10px 0 20px; position:relative; }
+  .canvas-wrap canvas{ max-width:100%; }
+
+  .bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .bar-label{ width:132px; font-size:12px; font-weight:800; color:var(--ink); flex-shrink:0; line-height:1.4; }
+  .bar-track{ flex:1; height:16px; background:var(--bg); border:2px solid var(--ink); border-radius:999px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:999px; transition:width .5s ease; }
+  .bar-value{ width:26px; text-align:right; font-size:12px; font-weight:900; color:var(--ink); flex-shrink:0; }
+  .bar-caption{ font-size:11px; color:#7a8b84; font-weight:700; margin:2px 0 18px; line-height:1.6; }
+  .note-box{
+    background:var(--bg); border-radius:16px; padding:14px 16px; font-size:13px;
+    color:#3d4a45; line-height:1.7; margin-bottom:16px; border:2px solid var(--ink); font-weight:600;
+  }
+  .footer-actions{ display:flex; gap:10px; margin-top:18px; }
+  .footer-actions .btn{ margin-bottom:0; text-align:center; }
+  .hidden{ display:none; }
+  .share-card{
+    border-radius:22px; padding:24px; color:#fff; text-align:center;
+    background:radial-gradient(120% 140% at 30% 0%, var(--teal-dark2), var(--teal-dark));
+    margin-bottom:18px; border:2px solid var(--ink); box-shadow:5px 5px 0 rgba(18,32,28,0.9);
+    position:relative; overflow:hidden;
+  }
+  .share-card .small{ font-size:12px; opacity:.9; font-weight:700; position:relative; z-index:1; }
+  .share-card .big{ font-size:26px; font-weight:900; margin:6px 0; color:var(--mint); position:relative; z-index:1; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const TYPES = { T:{key:"T",name:"ナゾトキ探偵タイプ",catch:"物事の裏側にあるルールを見つけると燃える",color:"T",desc:"目の前の状況を要素に分解し、パターンや法則性を見つけ出すことに強く惹かれます。",industries:[{job:"データアナリスト",task:"サンプル"}],weak:"サンプル"} };
+const SITUATIONS = [{ name:"サンプル", phases:[{ label:"計画", q:"サンプル設問？", opts:[{t:"T",text:"選択肢A"},{t:"C",text:"選択肢B"},{t:"L",text:"選択肢C"},{t:"S",text:"選択肢D"},{t:"N",text:"どれにも当てはまらない"}]}]}];
+const QUESTIONS = [];
+SITUATIONS.forEach((sit, si) => { sit.phases.forEach((ph) => { QUESTIONS.push({ situationIndex: si, situationName: sit.name, phaseLabel: ph.label, q: ph.q, opts: ph.opts }); }); });
+let state = { screen: "intro", qIndex: 0, answers: [] };
+const app = document.getElementById("app");
+function render(){ if (state.screen === "intro") return renderIntro(); if (state.screen === "question") return renderQuestion(); }
+function renderIntro(){
+  app.innerHTML = `
+    <div class="hero-wrap">
+      <div class="confetti cf1">●</div>
+      <div class="confetti cf2">✦</div>
+      <div class="confetti cf3">●</div>
+      <div class="sticker st1">✌️</div>
+      <div class="sticker st2">👍</div>
+      <div class="sticker st3">🤙</div>
+      <div class="sticker st4">👋</div>
+      <div class="sticker st5">🔥</div>
+      <div class="sticker st6">💡</div>
+      <div class="hero-content">
+        <div class="kicker">✨ 3分でわかる自己診断</div>
+        <h1>じぶんトリセツ</h1>
+        <div class="sub">あなたの本質的な強みを見つけます。</div>
+        <div class="lede">
+          「強みは？」と聞かれても、うまく言葉にできない。<br>
+          それは、探し方が違うだけかもしれません。<br>
+          <b>思わずテンションが上がった瞬間</b>を辿っていくと、<br>
+          自分でも気づいていなかった"得意"が見えてきます。
+        </div>
+      </div>
+    </div>
+    <div class="steps-row">
+      <div class="step"><div class="step-num">01</div><div class="step-icon">👆</div><div class="step-label">全問タップ</div><div class="step-sub">文章入力なし</div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-icon">⏱️</div><div class="step-label">約3〜5分</div><div class="step-sub">30の質問</div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-icon">🎁</div><div class="step-label">タイプ診断</div><div class="step-sub">活かせる仕事つき</div></div>
+    </div>
+    <button class="primary-btn" onclick="startQuiz()">はじめる ▶</button>
+    <div class="trust-line">🔒 回答はこの画面内だけで完結し、どこにも送信・保存されません</div>
+  `;
+}
+function startQuiz(){ state.screen = "question"; state.qIndex = 0; render(); }
+function renderQuestion(){
+  const q = QUESTIONS[0];
+  app.innerHTML = `
+    <button class="back-btn" disabled onclick="goBack()">← 一つ前に戻る</button>
+    <div class="progress-wrap"><div class="progress-bar" style="width:0%"></div></div>
+    <div class="qmeta">Q1 / 30 ・ ${q.situationName}（${q.phaseLabel}）</div>
+    <div class="qtext">${q.q}</div>
+    ${q.opts.map((o, i) => `<div class="btn ${o.t==='N'?'na':''}">${["A","B","C","D","E"][i]}. ${o.text}</div>`).join("")}
+    <div style="margin-top:16px; text-align:center; font-size:12px; color:#7a8b84;">（プレビュー用の簡易表示）</div>
+    <button class="primary-btn" style="margin-top:12px;" onclick="render()">← 最初に戻ってみる（デモ）</button>
+  `;
+}
+render();
+</script>
+</body>
+</html>
