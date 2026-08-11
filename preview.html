@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>character preview</title>
+<style>
+:root{
+  --T:#4FA6FF; --T2:#B9DDFF;
+  --C:#FF6FA0; --C2:#FFC2D6;
+  --L:#FFA94D; --L2:#FFDCAE;
+  --S:#4FD696; --S2:#B9F5DA;
+  --ink:#12201C;
+  --bg:#F6F1E4;
+  --teal-dark:#0C332E;
+  --teal-dark2:#144E45;
+  --mint:#4FE8B3;
+  --mint-soft:#CFFCE9;
+}
+body{ background:var(--bg); font-family:sans-serif; padding:20px; }
+.grid{ display:flex; flex-wrap:wrap; gap:16px; }
+.cell{ background:#144E45; border-radius:16px; padding:12px; text-align:center; width:170px; }
+.cell span{ color:#fff; font-size:12px; }
+.char-avatar{ display:block; margin:0 auto 4px; filter:drop-shadow(3px 4px 0 rgba(0,0,0,0.4)); }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+const TRAIT_ICONS = {
+  T: `<circle cx="-3" cy="-3" r="9" fill="none" stroke="#12201C" stroke-width="4"/><line x1="4" y1="4" x2="12" y2="12" stroke="#12201C" stroke-width="4" stroke-linecap="round"/>`,
+  C: `<rect x="-14" y="-10" width="28" height="18" rx="9" fill="none" stroke="#12201C" stroke-width="4"/><path d="M-4,8 L-8,16 L2,8 Z" fill="#12201C"/><circle cx="-6" cy="-1" r="2" fill="#12201C"/><circle cx="0" cy="-1" r="2" fill="#12201C"/><circle cx="6" cy="-1" r="2" fill="#12201C"/>`,
+  L: `<line x1="-8" y1="-14" x2="-8" y2="14" stroke="#12201C" stroke-width="4" stroke-linecap="round"/><path d="M-8,-14 L12,-9 L-8,-4 Z" fill="#12201C"/>`,
+  S: `<path d="M0,-15 L13,-9 V3 C13,12 7,17 0,20 C-7,17 -13,12 -13,3 V-9 Z" fill="none" stroke="#12201C" stroke-width="4" stroke-linejoin="round"/><path d="M-6,1 L-1,7 L8,-6" fill="none" stroke="#12201C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+
+function characterSVG(key){
+  const letters = key.split("-");
+  const isDual = letters.length > 1;
+  const gradId = "charGrad-" + key;
+  const fillAttr = isDual ? `url(#${gradId})` : `var(--${letters[0]})`;
+  const defs = isDual
+    ? `<defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="var(--${letters[0]})"/>
+         <stop offset="100%" stop-color="var(--${letters[1]})"/>
+       </linearGradient></defs>`
+    : "";
+  const iconGroup = isDual
+    ? `<g transform="translate(68,112) scale(0.62)">${TRAIT_ICONS[letters[0]]}</g>
+       <g transform="translate(92,112) scale(0.62)">${TRAIT_ICONS[letters[1]]}</g>`
+    : `<g transform="translate(80,112)">${TRAIT_ICONS[letters[0]]}</g>`;
+
+  return `
+  <svg class="char-avatar" viewBox="0 0 160 160" width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+    ${defs}
+    <rect x="20" y="26" width="120" height="108" rx="44" fill="${fillAttr}" stroke="#12201C" stroke-width="4"/>
+    <circle cx="46" cy="32" r="11" fill="${fillAttr}" stroke="#12201C" stroke-width="4"/>
+    <circle cx="114" cy="32" r="11" fill="${fillAttr}" stroke="#12201C" stroke-width="4"/>
+    <ellipse cx="62" cy="70" rx="8" ry="10" fill="#12201C"/>
+    <ellipse cx="98" cy="70" rx="8" ry="10" fill="#12201C"/>
+    <circle cx="59.5" cy="66" r="2.5" fill="#fff"/>
+    <circle cx="95.5" cy="66" r="2.5" fill="#fff"/>
+    <ellipse cx="47" cy="84" rx="7" ry="4" fill="#fff" opacity="0.35"/>
+    <ellipse cx="113" cy="84" rx="7" ry="4" fill="#fff" opacity="0.35"/>
+    <path d="M68,90 Q80,99 92,90" stroke="#12201C" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="112" r="21" fill="#fff" stroke="#12201C" stroke-width="4"/>
+    ${iconGroup}
+  </svg>`;
+}
+
+const KEYS = ["T","C","L","S","T-C","T-L","T-S","C-L","C-S","L-S"];
+document.getElementById("grid").innerHTML = KEYS.map(k => `<div class="cell">${characterSVG(k)}<span>${k}</span></div>`).join("");
+</script>
+</body>
+</html>
